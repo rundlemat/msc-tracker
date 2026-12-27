@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MSc Psychology Tracker — v3</title>
+  <title>MSc Psychology Tracker — v4</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -17,6 +17,11 @@
       --success: #22c55e;
       --warning: #f59e0b;
       --danger: #ef4444;
+      --r1: #ef4444;
+      --r2: #f97316;
+      --r3: #eab308;
+      --r4: #84cc16;
+      --r5: #10b981;
       --radius: 12px;
       --shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
     }
@@ -433,6 +438,174 @@
       color: var(--accent);
     }
 
+    /* Topics Tracker (Spaced Repetition) */
+    .topic-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .topic-stat-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem 0.9rem;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    .topic-stat-card:hover,
+    .topic-stat-card.active {
+      border-color: var(--accent);
+    }
+
+    .topic-stat-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .topic-mini-bar {
+      display: flex;
+      height: 6px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface-alt);
+      gap: 1px;
+    }
+
+    .topic-stat-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.35rem;
+    }
+
+    .topic-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .topic-toolbar input[type="text"] {
+      min-width: 200px;
+      flex: 1;
+      max-width: 300px;
+    }
+
+    .topic-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      margin-right: 0.3rem;
+      vertical-align: middle;
+    }
+
+    .topic-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      max-height: 420px;
+      overflow-y: auto;
+      padding-right: 0.25rem;
+    }
+
+    .topic-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.65rem 0.85rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      flex-wrap: wrap;
+    }
+
+    .topic-info {
+      min-width: 200px;
+      flex: 1;
+    }
+
+    .topic-title {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .topic-meta {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    .topic-meta.due {
+      color: var(--warning);
+      font-weight: 500;
+    }
+
+    .rating-group {
+      display: flex;
+      gap: 0.3rem;
+      flex-shrink: 0;
+    }
+
+    .rate-btn {
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .rate-btn:hover {
+      color: var(--text);
+      border-color: var(--text-muted);
+    }
+
+    .rate-btn.active-1 { background: var(--r1); color: #fff; border-color: var(--r1); }
+    .rate-btn.active-2 { background: var(--r2); color: #fff; border-color: var(--r2); }
+    .rate-btn.active-3 { background: var(--r3); color: #0f172a; border-color: var(--r3); }
+    .rate-btn.active-4 { background: var(--r4); color: #0f172a; border-color: var(--r4); }
+    .rate-btn.active-5 { background: var(--r5); color: #0f172a; border-color: var(--r5); }
+
+    .add-topic-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.85rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .add-topic-row input[type="text"] {
+      flex: 1;
+      min-width: 180px;
+    }
+
     /* Self-Audit Comparison */
     .compare-controls {
       display: flex;
@@ -538,9 +711,10 @@
 
   <header>
     <div class="nav-container">
-      <div class="brand">MSc Psychology Tracker <span>v3</span></div>
+      <div class="brand">MSc Psychology Tracker <span>v4</span></div>
       <nav class="quick-links" aria-label="Quick Links">
         <a href="https://canvas.winchester.ac.uk/" target="_blank" rel="noopener">UoW</a>
+        <a href="#topics">Topics</a>
         <a href="#deadlines">Deadlines</a>
         <a href="#audit">L7 Audit</a>
         <a href="#workflow">Checklist</a>
@@ -603,6 +777,47 @@
         <span class="badge">Side ideas</span>
       </div>
       <textarea class="parking-lot" id="parkingLot" placeholder="Park random app ideas, errands, or distractions here so you stay on task..." oninput="saveParking()"></textarea>
+    </section>
+
+    <!-- Topics Tracker (Spaced Repetition) -->
+    <section class="card col-12" id="topics">
+      <div class="card-header">
+        <h2>Topics &amp; Confidence Tracker</h2>
+        <div class="badge-group">
+          <span class="badge avg" id="topicsDueBadge">0 due</span>
+          <span class="badge" id="topicsRatedBadge">0/0 rated</span>
+        </div>
+      </div>
+      <p class="subtitle">Tap 1–5 to rate each topic. Your next review date updates automatically using spaced repetition.</p>
+
+      <div class="topic-summary-grid" id="topicSummaryGrid"></div>
+
+      <div class="topic-toolbar">
+        <div class="tabs" id="topicModuleTabs" style="margin-bottom:0;"></div>
+        <input type="text" id="topicSearch" placeholder="Search topics..." oninput="renderTopics()">
+      </div>
+
+      <div class="topic-legend">
+        <span><span class="legend-dot" style="background:var(--r1)"></span>1 Lost (1d)</span>
+        <span><span class="legend-dot" style="background:var(--r2)"></span>2 Shaky (3d)</span>
+        <span><span class="legend-dot" style="background:var(--r3)"></span>3 OK (7d)</span>
+        <span><span class="legend-dot" style="background:var(--r4)"></span>4 Good (14d)</span>
+        <span><span class="legend-dot" style="background:var(--r5)"></span>5 Exam-ready (30d)</span>
+      </div>
+
+      <div class="topic-list" id="topicList"></div>
+
+      <div class="add-topic-row">
+        <select id="newTopicModule" aria-label="Module for new topic">
+          <option value="7001">7001 Research Methods</option>
+          <option value="7009">7009 Dev &amp; Social</option>
+          <option value="7010">7010 Bio &amp; Cognitive</option>
+          <option value="7011">7011 Indiv Diff &amp; Concepts</option>
+          <option value="7000A">7000A Empirical Project</option>
+        </select>
+        <input type="text" id="newTopicTitle" placeholder="Add a custom topic (e.g. Multiple regression assumptions)...">
+        <button type="button" class="primary" onclick="addCustomTopic()">+ Add Topic</button>
+      </div>
     </section>
 
     <!-- Upcoming Deadlines & Timetable -->
@@ -701,7 +916,9 @@
       parking: 'msc_parking_v2',
       assignments: 'msc_assignments_v2',
       marks: 'msc_marks_v2',
-      checklist: 'msc_checklist_v2'
+      checklist: 'msc_checklist_v2',
+      topics: 'msc_topics_v4',
+      customTopics: 'msc_custom_topics_v4'
     };
 
     function showToast(msg) {
@@ -719,7 +936,9 @@
         parking: localStorage.getItem(STORAGE_KEYS.parking) || '',
         assignments: JSON.parse(localStorage.getItem(STORAGE_KEYS.assignments) || '{}'),
         marks: JSON.parse(localStorage.getItem(STORAGE_KEYS.marks) || '{}'),
-        checklist: JSON.parse(localStorage.getItem(STORAGE_KEYS.checklist) || '{}')
+        checklist: JSON.parse(localStorage.getItem(STORAGE_KEYS.checklist) || '{}'),
+        topics: JSON.parse(localStorage.getItem(STORAGE_KEYS.topics) || '{}'),
+        customTopics: JSON.parse(localStorage.getItem(STORAGE_KEYS.customTopics) || '[]')
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
@@ -745,11 +964,14 @@
           if (data.assignments !== undefined) localStorage.setItem(STORAGE_KEYS.assignments, JSON.stringify(data.assignments));
           if (data.marks !== undefined) localStorage.setItem(STORAGE_KEYS.marks, JSON.stringify(data.marks));
           if (data.checklist !== undefined) localStorage.setItem(STORAGE_KEYS.checklist, JSON.stringify(data.checklist));
+          if (data.topics !== undefined) localStorage.setItem(STORAGE_KEYS.topics, JSON.stringify(data.topics));
+          if (data.customTopics !== undefined) localStorage.setItem(STORAGE_KEYS.customTopics, JSON.stringify(data.customTopics));
 
           loadMust();
           loadParking();
           renderAssignments();
           renderChecklist();
+          renderTopics();
           showToast('Data imported successfully.');
         } catch (err) {
           alert('Could not read that JSON file. Please pick a valid tracker backup.');
@@ -757,6 +979,181 @@
         event.target.value = '';
       };
       reader.readAsText(file);
+    }
+
+    // ---------- TOPICS TRACKER (SPACED REPETITION) ----------
+    const TOPIC_MODULES = [
+      { id: 'ALL', label: 'All Modules', color: '#38bdf8' },
+      { id: '7001', label: '7001 Research Methods', color: '#38bdf8' },
+      { id: '7009', label: '7009 Dev & Social', color: '#a78bfa' },
+      { id: '7010', label: '7010 Bio & Cognitive', color: '#f59e0b' },
+      { id: '7011', label: '7011 Indiv Diff & Concepts', color: '#22c55e' },
+      { id: '7000A', label: '7000A Empirical Project', color: '#f43f5e' }
+    ];
+
+    const DEFAULT_TOPICS = [
+      { id: 't1', mod: '7001', title: 'Experimental vs. Quasi-experimental Designs' },
+      { id: 't2', mod: '7001', title: 'Hypothesis Testing, Power & Effect Sizes' },
+      { id: 't3', mod: '7001', title: 't-tests, ANOVA & Non-parametric Tests in SPSS' },
+      { id: 't4', mod: '7001', title: 'Correlation & Multiple Regression' },
+      { id: 't5', mod: '7001', title: 'Qualitative Methods & Thematic Analysis' },
+      { id: 't6', mod: '7009', title: 'Attachment Theory & Early Development' },
+      { id: 't7', mod: '7009', title: 'Piaget, Vygotsky & Cognitive Development' },
+      { id: 't8', mod: '7009', title: 'Social Identity Theory & Intergroup Behaviour' },
+      { id: 't9', mod: '7009', title: 'Attitudes, Conformity & Social Influence' },
+      { id: 't10', mod: '7010', title: 'Neurons, Neurotransmitters & Brain Lateralisation' },
+      { id: 't11', mod: '7010', title: 'Attention & Working Memory Models' },
+      { id: 't12', mod: '7010', title: 'Long-term Memory, Encoding & Retrieval' },
+      { id: 't13', mod: '7010', title: 'Problem Solving, Reasoning & Decision Making' },
+      { id: 't14', mod: '7011', title: 'Personality Theories (Trait vs. Psychodynamic)' },
+      { id: 't15', mod: '7011', title: 'Intelligence & Psychometric Testing' },
+      { id: 't16', mod: '7011', title: 'Historical & Conceptual Debates in Psychology' },
+      { id: 't17', mod: '7000A', title: 'BPS Ethics Principles & Risk Assessment' },
+      { id: 't18', mod: '7000A', title: 'Literature Review & Search Strategy' },
+      { id: 't19', mod: '7000A', title: 'Qualtrics Survey Design & Recruitment' },
+      { id: 't20', mod: '7000A', title: 'Data Cleaning & Main Analysis Plan' }
+    ];
+
+    const SPACED_DAYS = { 1: 1, 2: 3, 3: 7, 4: 14, 5: 30 };
+    let activeTopicMod = 'ALL';
+
+    function getAllTopics() {
+      const custom = JSON.parse(localStorage.getItem(STORAGE_KEYS.customTopics) || '[]');
+      return [...DEFAULT_TOPICS, ...custom];
+    }
+
+    function getTopicProgress() {
+      return JSON.parse(localStorage.getItem(STORAGE_KEYS.topics) || '{}');
+    }
+
+    function formatShortDate(isoStr) {
+      const d = new Date(isoStr);
+      return d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+    }
+
+    function rateTopic(topicId, rating) {
+      const prog = getTopicProgress();
+      const now = new Date();
+      const prev = prog[topicId] || { count: 0 };
+      const nextDate = new Date(now.getTime() + SPACED_DAYS[rating] * 86400000);
+      prog[topicId] = {
+        rating: rating,
+        count: (prev.count || 0) + 1,
+        lastRated: now.toISOString(),
+        nextDue: nextDate.toISOString()
+      };
+      localStorage.setItem(STORAGE_KEYS.topics, JSON.stringify(prog));
+      renderTopics();
+      showToast(`Rated ${rating}/5 — next review in ${SPACED_DAYS[rating]} day(s).`);
+    }
+
+    function addCustomTopic() {
+      const mod = document.getElementById('newTopicModule').value;
+      const input = document.getElementById('newTopicTitle');
+      const title = input.value.trim();
+      if (!title) return;
+      const custom = JSON.parse(localStorage.getItem(STORAGE_KEYS.customTopics) || '[]');
+      custom.push({ id: 'c_' + Date.now(), mod, title });
+      localStorage.setItem(STORAGE_KEYS.customTopics, JSON.stringify(custom));
+      input.value = '';
+      activeTopicMod = mod;
+      renderTopics();
+      showToast('Custom topic added.');
+    }
+
+    function setTopicMod(modId) {
+      activeTopicMod = modId;
+      renderTopics();
+    }
+
+    function renderTopics() {
+      const allTopics = getAllTopics();
+      const prog = getTopicProgress();
+      const now = new Date();
+      const search = (document.getElementById('topicSearch').value || '').toLowerCase();
+
+      let totalRated = 0;
+      let totalDue = 0;
+      allTopics.forEach(t => {
+        const p = prog[t.id];
+        if (p && p.rating) {
+          totalRated++;
+          if (new Date(p.nextDue) <= now) totalDue++;
+        }
+      });
+
+      document.getElementById('topicsRatedBadge').textContent = `${totalRated}/${allTopics.length} rated`;
+      document.getElementById('topicsDueBadge').textContent = `${totalDue} due`;
+
+      // Summary cards (skip ALL)
+      const summaryGrid = document.getElementById('topicSummaryGrid');
+      summaryGrid.innerHTML = TOPIC_MODULES.filter(m => m.id !== 'ALL').map(m => {
+        const modTopics = allTopics.filter(t => t.mod === m.id);
+        const ratedCount = modTopics.filter(t => prog[t.id]?.rating).length;
+        const counts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+        modTopics.forEach(t => {
+          const r = prog[t.id]?.rating;
+          if (r) counts[r]++;
+        });
+        const segments = [1, 2, 3, 4, 5].map(r => {
+          const pct = modTopics.length ? (counts[r] / modTopics.length) * 100 : 0;
+          return pct > 0 ? `<div style="width:${pct}%; background:var(--r${r});"></div>` : '';
+        }).join('');
+
+        return `
+          <div class="topic-stat-card ${activeTopicMod === m.id ? 'active' : ''}" onclick="setTopicMod('${m.id}')">
+            <div class="topic-stat-top">
+              <span style="color:${m.color}">${m.id}</span>
+              <span>${ratedCount}/${modTopics.length}</span>
+            </div>
+            <div class="topic-mini-bar">${segments}</div>
+            <div class="topic-stat-sub">${m.label.replace(m.id + ' ', '')}</div>
+          </div>
+        `;
+      }).join('');
+
+      // Tabs
+      const tabsEl = document.getElementById('topicModuleTabs');
+      tabsEl.innerHTML = TOPIC_MODULES.map(m => `
+        <button type="button" class="${activeTopicMod === m.id ? 'active' : ''}" onclick="setTopicMod('${m.id}')">${m.id === 'ALL' ? 'All' : m.id}</button>
+      `).join('');
+
+      // Filtered list
+      const filtered = allTopics.filter(t => {
+        const matchMod = activeTopicMod === 'ALL' || t.mod === activeTopicMod;
+        const matchSearch = !search || t.title.toLowerCase().includes(search) || t.mod.toLowerCase().includes(search);
+        return matchMod && matchSearch;
+      });
+
+      const listEl = document.getElementById('topicList');
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<p class="subtitle" style="text-align:center; padding:1rem;">No topics match your search.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(t => {
+        const p = prog[t.id];
+        let metaText = 'Not yet rated';
+        let isDue = false;
+        if (p && p.rating) {
+          const dueDate = new Date(p.nextDue);
+          isDue = dueDate <= now;
+          metaText = `Revised ${p.count}× · Last ${formatShortDate(p.lastRated)} · ${isDue ? 'Due now' : 'Next ' + formatShortDate(p.nextDue)}`;
+        }
+        const btns = [1, 2, 3, 4, 5].map(r => {
+          const cls = p && p.rating === r ? `rate-btn active-${r}` : 'rate-btn';
+          return `<button type="button" class="${cls}" onclick="rateTopic('${t.id}', ${r})" aria-label="Rate ${t.title} ${r} out of 5">${r}</button>`;
+        }).join('');
+        return `
+          <div class="topic-row">
+            <div class="topic-info">
+              <div class="topic-title"><span class="badge" style="margin-right:0.4rem;">${t.mod}</span>${t.title}</div>
+              <div class="topic-meta ${isDue ? 'due' : ''}">${metaText}</div>
+            </div>
+            <div class="rating-group">${btns}</div>
+          </div>
+        `;
+      }).join('');
     }
 
     // ---------- TIMER ----------
@@ -1064,6 +1461,7 @@
     loadMust();
     loadParking();
     showTerm('T1');
+    renderTopics();
     renderAssignments();
     renderComparison();
     renderChecklist();
